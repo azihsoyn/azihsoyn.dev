@@ -16,6 +16,7 @@ mise install
 
 `content/posts/<slug>.md`（画像を伴う時は `content/posts/<slug>/index.md`）を作る。
 書き方は [docs/site-structure.md](docs/site-structure.md#記事) を参照。
+Claude Desktop でインタビューを受けて書く方法は [docs/interview.md](docs/interview.md)。
 
 ```sh
 zola serve --drafts     # 下書きも含めて手元で確認する（検索は動かない）

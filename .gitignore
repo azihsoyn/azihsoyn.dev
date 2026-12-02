@@ -1,2 +1,5 @@
 public/
 .wrangler/
+
+# インタビューの生の Q&A（scripts/interview-mcp.py が読み書きする）
+.interview/
