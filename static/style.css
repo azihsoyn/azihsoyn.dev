@@ -103,6 +103,8 @@
 
 *, *::before, *::after { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+/* 横に動くものが無いページで、トラックパッドを横に払った時にページ全体が揺れないようにする（縦の弾みはそのまま） */
+html { overscroll-behavior-x: none; }
 
 body {
   margin: 0;
@@ -457,9 +459,24 @@ br.pc { display: none; }
 
 .post-body hr { border: none; border-top: var(--rule) var(--rule-style) var(--line); margin: 3em 0; }
 
-.post-body table { border-collapse: collapse; width: 100%; display: block; overflow-x: auto; font-size: 0.95rem; margin: 0 0 1.75em; }
-.post-body th, .post-body td { border-bottom: var(--rule) solid var(--line); padding: 0.5rem 1rem 0.5rem 0; text-align: left; }
-.post-body th { font-family: var(--font-mono); font-size: 0.75rem; font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); border-bottom-color: var(--line-strong); }
+/* 表。幅が足りない時は表だけを横にずらす。
+   数字の列は Markdown で右寄せ（---:）にすると、桁がそろい、途中で折り返さない */
+.post-body table {
+  display: block;
+  overflow-x: auto;
+  border-collapse: collapse;
+  margin: 0 0 1.75em;
+  font-size: 0.9rem;
+  line-height: 1.6;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: normal;
+}
+.post-body th, .post-body td { padding: 0.55rem 1.25rem 0.55rem 0; border-bottom: var(--rule) solid var(--line); text-align: left; vertical-align: top; }
+.post-body :is(th, td):last-child { padding-right: 0; }
+/* 列名は製品名などの綴りを変えないよう、大文字にしない */
+.post-body th { font-family: var(--font-mono); font-size: 0.75rem; font-weight: 500; letter-spacing: 0.04em; color: var(--muted); white-space: nowrap; vertical-align: bottom; border-bottom-color: var(--line-strong); }
+.post-body :is(th, td)[style*="right"] { white-space: nowrap; }
+.post-body td { min-width: 6em; }
 
 .markdown-alert {
   margin: 1.75em 0;
@@ -469,7 +486,33 @@ br.pc { display: none; }
 }
 .markdown-alert > :last-child { margin-bottom: 0; }
 
-.footnote-definition { font-size: 0.9rem; color: var(--text-2); }
+/* 脚注（bottom_footnotes = true）。本文の番号は小さな等幅にし、末尾は細い線の下に詰めて並べる */
+.post-body .footnote-reference { font-size: 0.7em; line-height: 0; margin-left: 0.1em; }
+.post-body .footnote-reference a { font-family: var(--font-mono); text-decoration: none; color: var(--accent); }
+.post-body .footnote-reference a:hover { text-decoration: underline; }
+.post-body .footnotes { margin-top: 3.5em; padding-top: 1rem; border-top: var(--rule) solid var(--line); font-size: 0.85rem; line-height: 1.7; color: var(--text-2); }
+.post-body .footnotes::before {
+  content: "参照";
+  display: block;
+  margin-bottom: 0.75rem;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+}
+.post-body .footnotes ol { margin: 0; padding-left: 2.2em; }
+.post-body .footnotes li { scroll-margin-top: 80px; }
+.post-body .footnotes li + li { margin-top: 0.45em; }
+.post-body .footnotes li::marker { font-family: var(--font-mono); font-size: 0.9em; }
+.post-body .footnotes p { margin: 0; }
+.post-body .footnotes a:not([href*="#fr-"]) { text-decoration-thickness: 1px; }
+.post-body .footnotes a:not([href*="#fr-"]):hover { text-decoration-thickness: 2px; }
+.post-body .footnotes li:target { color: var(--text); }
+.post-body .footnotes li:target::marker { color: var(--accent); }
+/* 本文へ戻るリンク（↩） */
+.post-body .footnotes a[href*="#fr-"] { margin-left: 0.3em; text-decoration: none; color: var(--muted); }
+.post-body .footnotes a[href*="#fr-"]:hover { color: var(--accent); }
 
 /* コード */
 code { font-family: var(--font-mono); font-size: 0.88em; }

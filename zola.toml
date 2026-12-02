@@ -40,7 +40,9 @@ data_attr_position = "both"
 [extra]
 github = "azihsoyn"
 # SNS は { name = "表示名", url = "https://..." } の形で並べる
-social = []
+social = [
+  { name = "X", url = "https://x.com/azihsoyn" },
+]
 # Cloudflare Web Analytics のトークン。空なら読み込まない
 cf_analytics_token = ""
 # 表示の設定。どの一覧も先頭のものが既定で、JavaScript なしの時と初めて来た人に出る。

@@ -21,7 +21,7 @@
   <ul class="link-list">
     <li><span class="mono">GitHub</span><a href="https://github.com/{{ config.extra.github }}">github.com/{{ config.extra.github }}</a></li>
     {%- for s in config.extra.social %}
-    <li><span class="mono">{{ s.name }}</span><a href="{{ s.url }}" rel="me">{{ s.url }}</a></li>
+    <li><span class="mono">{{ s.name }}</span><a href="{{ s.url }}" rel="me">{{ s.url | replace(from="https://", to="") }}</a></li>
     {%- endfor %}
   </ul>
 </div>
