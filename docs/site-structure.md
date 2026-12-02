@@ -63,7 +63,8 @@ tags = ["rust"]
 ## About
 
 - GitHub: [azihsoyn](https://github.com/azihsoyn)
-- SNS へのリンク（`zola.toml` の `extra.social` に書く。アカウントは追って記入）
+- X: [azihsoyn](https://x.com/azihsoyn)
+- SNS へのリンクは `zola.toml` の `extra.social` に書く
 
 ## 機能
 
