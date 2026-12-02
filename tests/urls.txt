@@ -3,6 +3,11 @@
 /about/
 /feed.xml
 /posts/
+/posts/greent-wasmtime/
 /robots.txt
 /search/
 /sitemap.xml
+/tags/
+/tags/rust/
+/tags/wasm/
+/tags/wasmtime/
